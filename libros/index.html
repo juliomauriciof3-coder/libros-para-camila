@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<title>Equilibrio ácido-base · Libro interactivo</title>
+<style>
+:root{
+  --bg:#06111c; --panel:#0c1b2a; --panel2:#102538; --line:#1d3b50;
+  --text:#eaf4fb; --muted:#9eb4c4; --cyan:#55d7ff; --blue:#6598ff;
+  --acid:#ff6b72; --base:#55e0aa; --warn:#ffcb63; --purple:#ba8cff;
+  --shadow:0 20px 55px rgba(0,0,0,.28); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+radial-gradient(circle at 10% 0%,rgba(85,215,255,.12),transparent 34%),
+radial-gradient(circle at 95% 10%,rgba(186,140,255,.11),transparent 30%),
+var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:24px 18px;border-right:1px solid rgba(255,255,255,.08);background:rgba(4,14,24,.87);backdrop-filter:blur(18px);z-index:20;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:6px 8px 20px}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acid),var(--blue));box-shadow:0 10px 30px rgba(101,152,255,.25);font-weight:900}
+.brand b{display:block;font-size:15px}.brand small{color:var(--muted)}
+.progressWrap{padding:12px;margin:0 4px 18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px}
+.progressMeta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}
+.progress{height:8px;border-radius:99px;background:#06101a;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.35s}
+nav{display:grid;gap:5px}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#b7c9d6;font-size:14px;border:1px solid transparent}
+nav a:hover,nav a.active{color:white;background:rgba(85,215,255,.08);border-color:rgba(85,215,255,.15)}
+.navDot{width:8px;height:8px;border-radius:50%;background:#315269}
+nav a.active .navDot{background:var(--cyan);box-shadow:0 0 0 4px rgba(85,215,255,.12)}
+main{min-width:0}
+.hero{min-height:88vh;padding:70px clamp(24px,6vw,84px);display:grid;align-content:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:-100px;top:100px;border:1px solid rgba(85,215,255,.15);box-shadow:0 0 0 60px rgba(85,215,255,.025),0 0 0 120px rgba(101,152,255,.018)}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:800;font-size:12px}
+h1{font-size:clamp(42px,7vw,88px);line-height:.98;margin:16px 0 22px;max-width:980px;letter-spacing:-.045em}
+h1 span{background:linear-gradient(90deg,var(--acid),var(--warn),var(--base));-webkit-background-clip:text;color:transparent}
+.lead{max-width:760px;color:#b9cad6;font-size:clamp(17px,2vw,22px)}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{border:none;border-radius:13px;padding:12px 17px;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04111b;box-shadow:0 12px 30px rgba(85,215,255,.2)}
+.btn.secondary{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.quickStats{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px;max-width:860px;margin-top:44px}
+.stat{padding:18px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+section{padding:76px clamp(22px,5vw,72px);border-top:1px solid rgba(255,255,255,.06)}
+.sectionHead{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:28px}
+.kicker{color:var(--cyan);font-size:12px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,50px);margin:4px 0 0;line-height:1.08;letter-spacing:-.03em}
+.sectionHead p{max-width:500px;color:var(--muted);margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(180deg,rgba(18,41,60,.95),rgba(10,27,42,.96));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:20px}.card p{color:#b7c7d2;margin:7px 0}
+.callout{padding:16px 18px;border-left:4px solid var(--cyan);background:rgba(85,215,255,.07);border-radius:0 15px 15px 0;color:#cfe5f0}
+.callout.warn{border-color:var(--warn);background:rgba(255,203,99,.08)}
+.formula{font-size:clamp(24px,4vw,44px);font-weight:900;letter-spacing:-.03em;text-align:center;padding:22px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:#071725}
+.formula .acid{color:var(--acid)}.formula .base{color:var(--base)}
+.scale{margin-top:22px}
+.scaleBar{height:18px;border-radius:99px;background:linear-gradient(90deg,#dd4557,#ffbd67 42%,#8be0be 50%,#69a8ff 70%,#865edb);position:relative}
+.scaleMark{position:absolute;top:-7px;width:4px;height:32px;background:white;border-radius:9px;left:46.7%;box-shadow:0 0 18px white}
+.scaleLabels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.sliderRow{display:grid;grid-template-columns:150px 1fr 90px;gap:14px;align-items:center;margin:15px 0}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.value{font-variant-numeric:tabular-nums;font-weight:850;color:var(--cyan);text-align:right}
+.resultBox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;padding:20px;border-radius:18px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.08)}
+.phOrb{width:106px;height:106px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff 0 4%,var(--cyan) 5%,#285f81 52%,#102a3c 100%);color:#03111a;box-shadow:0 0 45px rgba(85,215,255,.25)}
+.phOrb strong{font-size:29px}
+.ratioTrack{height:20px;border-radius:99px;background:#07111a;display:flex;overflow:hidden;margin-top:10px}
+.ratioBase{background:var(--base);transition:.25s}.ratioAcid{background:var(--acid);transition:.25s}
+.bufferStage{position:relative;min-height:340px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;overflow:hidden}
+.organ{padding:20px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(255,255,255,.035);text-align:center}
+.organ svg{width:105px;height:105px}
+.organ strong{display:block;font-size:18px}.organ small{color:var(--muted)}
+.reaction{grid-column:1/-1;text-align:center;font-size:clamp(23px,3vw,38px);font-weight:900;letter-spacing:-.03em}
+.particles{height:80px;position:relative;margin-top:10px;overflow:hidden;border-radius:14px;background:#07141f}
+.particle{position:absolute;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;top:20px;transition:transform .85s ease,opacity .35s}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.miniBtn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:white;padding:10px 13px;border-radius:12px;font-weight:800}
+.miniBtn.acid{border-color:rgba(255,107,114,.35);color:#ffc2c5}.miniBtn.base{border-color:rgba(85,224,170,.35);color:#bcffe5}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.timeStep{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.timeStep b{display:block;color:var(--cyan)}.timeStep small{color:var(--muted)}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.disorder{padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,.09);background:#0b1e2d;position:relative;overflow:hidden}
+.disorder:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--accent)}
+.disorder h3{margin:0 0 15px}.arrowLine{display:flex;gap:12px;align-items:center;margin:8px 0;color:#b9cbd6}
+.arrow{font-size:23px;font-weight:900;color:var(--accent)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.badge{font-size:12px;padding:5px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:#bfd0dc}
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding:16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.step:before{counter-increment:step;content:counter(step);width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(85,215,255,.13);color:var(--cyan);font-weight:900}
+.step b{display:block}.step span{color:var(--muted);font-size:14px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+.field input{width:100%;border:1px solid rgba(255,255,255,.12);background:#061522;color:white;padding:13px;border-radius:12px;outline:none}
+.field input:focus{border-color:var(--cyan)}
+.interpret{margin-top:18px;padding:20px;border-radius:18px;background:rgba(85,215,255,.055);border:1px solid rgba(85,215,255,.18)}
+.interpret h3{margin-top:0}.interpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.interpItem{padding:13px;border-radius:13px;background:rgba(0,0,0,.18)}.interpItem small{display:block;color:var(--muted)}.interpItem b{font-size:17px}
+.caseTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.caseTab{padding:10px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#bed0dc;font-weight:800}
+.caseTab.active{background:rgba(85,215,255,.12);color:white;border-color:rgba(85,215,255,.25)}
+.casePanel{display:none}.casePanel.active{display:block}
+.labRow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.lab{padding:14px;border-radius:14px;background:#071724;text-align:center}.lab small{display:block;color:var(--muted)}.lab strong{font-size:20px}
+.reveal{display:none;margin-top:12px}.reveal.show{display:block}
+.flashDeck{perspective:1000px;min-height:280px}
+.flashcard{width:min(700px,100%);min-height:260px;margin:auto;position:relative;transform-style:preserve-3d;transition:transform .55s;cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:32px;display:grid;place-items:center;text-align:center;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,#102d42,#0a1a28);box-shadow:var(--shadow)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#173048,#10253a)}
+.face h3{font-size:clamp(23px,4vw,38px);margin:0}.face p{font-size:19px;color:#d0e0e9}
+.deckControls{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.quizQ{padding:20px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.quizQ h3{font-size:18px}.options{display:grid;gap:8px}.option{padding:11px 13px;text-align:left;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:#081826;color:#d6e3eb}
+.option:hover{border-color:rgba(85,215,255,.4)}.option.correct{background:rgba(85,224,170,.13);border-color:var(--base)}.option.wrong{background:rgba(255,107,114,.12);border-color:var(--acid)}
+.explain{display:none;color:#bdd0dc;padding-top:9px}.explain.show{display:block}
+.cheat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat .card{padding:18px}.cheat b{font-size:18px}.cheat ul{padding-left:18px;color:#b9cad5}
+.footer{padding:36px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+.mobileTop{display:none}
+@media(max-width:980px){
+ .app{display:block}.mobileTop{display:flex;position:sticky;top:0;z-index:50;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(4,14,24,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+ aside{position:fixed;left:0;top:0;transform:translateX(-105%);transition:.3s;width:285px;z-index:80}.menuOpen aside{transform:none}.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70}.menuOpen .overlay{display:block}
+ .quickStats,.cheat{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+ .grid2,.grid3,.matrix{grid-template-columns:1fr}.sectionHead{display:block}.sectionHead p{margin-top:10px}
+ .inputs{grid-template-columns:1fr 1fr}.interpGrid{grid-template-columns:1fr}.labRow{grid-template-columns:1fr 1fr}
+ .quickStats,.cheat{grid-template-columns:1fr 1fr}.sliderRow{grid-template-columns:100px 1fr 68px}
+ .timeline{grid-template-columns:1fr}.hero{min-height:auto;padding-top:70px}.hero:after{display:none}
+}
+@media(max-width:480px){.quickStats,.cheat,.inputs{grid-template-columns:1fr}.hero{padding-inline:20px}section{padding-inline:18px}.card{padding:17px}.resultBox{grid-template-columns:1fr}.phOrb{margin:auto}}
+@media print{aside,.mobileTop,.heroActions,.controls,.deckControls,.caseTabs{display:none!important}.app{display:block}section{break-inside:avoid;padding:28px}.hero{min-height:auto}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="mobileTop"><b>Equilibrio ácido-base</b><button class="miniBtn" id="menuBtn">Índice</button></div>
+<div class="overlay" id="overlay"></div>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">pH</div><div><b>Unidad 6</b><small>Libro interactivo</small></div></div>
+  <div class="progressWrap"><div class="progressMeta"><span>Progreso</span><b id="progressText">0%</b></div><div class="progress"><i id="progressBar"></i></div></div>
+  <nav id="nav">
+    <a href="#inicio"><span class="navDot"></span>Inicio</a>
+    <a href="#ph"><span class="navDot"></span>1. pH sanguíneo</a>
+    <a href="#hh"><span class="navDot"></span>2. Henderson–Hasselbalch</a>
+    <a href="#buffers"><span class="navDot"></span>3. Amortiguadores</a>
+    <a href="#trastornos"><span class="navDot"></span>4. Cuatro trastornos</a>
+    <a href="#diagnostico"><span class="navDot"></span>5. Gasometría</a>
+    <a href="#anion"><span class="navDot"></span>6. Anión gap</a>
+    <a href="#casos"><span class="navDot"></span>7. Casos clínicos</a>
+    <a href="#tarjetas"><span class="navDot"></span>8. Tarjetas</a>
+    <a href="#quiz"><span class="navDot"></span>9. Simulacro</a>
+    <a href="#repaso"><span class="navDot"></span>10. Repaso final</a>
+  </nav>
+</aside>
+
+<main>
+<header class="hero" id="inicio">
+  <div class="eyebrow">Fisiología humana · Unidad 6</div>
+  <h1>Equilibrio <span>ácido-base</span></h1>
+  <p class="lead">Una versión resumida, visual y práctica para entender el pH, los tampones, la compensación pulmonar y renal, y la interpretación básica de una gasometría arterial.</p>
+  <div class="heroActions"><button class="btn" onclick="location.href='#ph'">Empezar</button><button class="btn secondary" onclick="location.href='#repaso'">Repaso rápido</button></div>
+  <div class="quickStats">
+    <div class="stat"><strong>7,35–7,45</strong><span>pH arterial normal</span></div>
+    <div class="stat"><strong>35–45</strong><span>pCO₂ normal · mmHg</span></div>
+    <div class="stat"><strong>22–26</strong><span>HCO₃⁻ normal · mEq/L</span></div>
+    <div class="stat"><strong>8–12</strong><span>Anión gap normal · mEq/L</span></div>
+  </div>
+</header>
+
+<section id="ph" data-section>
+  <div class="sectionHead"><div><div class="kicker">Fundamento</div><h2>Qué significa el pH</h2></div><p>No mide “cantidad de ácido” de forma lineal: expresa en escala logarítmica la actividad efectiva de H⁺.</p></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="formula">pH = −log <span class="acid">[H⁺]</span></div>
+      <p>Al bajar 1 unidad de pH, la concentración de H⁺ aumenta aproximadamente 10 veces. Por eso cambios pequeños de pH tienen gran impacto fisiológico.</p>
+      <div class="scale">
+        <div class="scaleBar"><i class="scaleMark"></i></div>
+        <div class="scaleLabels"><span>6,8 ácido</span><span>7,35</span><span>7,45</span><span>7,8 básico</span></div>
+      </div>
+      <div class="callout" style="margin-top:22px"><b>Dato clave:</b> un pH sanguíneo cercano a 7,40 equivale a aproximadamente 40 nmol/L de H⁺.</div>
+    </div>
+    <div class="card">
+      <h3>Probá la relación</h3>
+      <div class="sliderRow"><label>pH</label><input id="phSlider" type="range" min="6.8" max="7.8" value="7.4" step="0.01"><span class="value" id="phSliderVal">7,40</span></div>
+      <div class="resultBox">
+        <div class="phOrb"><strong id="hVal">40</strong></div>
+        <div><b id="phClass">Rango fisiológico</b><p id="phDesc">El H⁺ está cerca del valor normal.</p><small style="color:var(--muted)">Número central: [H⁺] aproximada en nmol/L</small></div>
+      </div>
+      <p style="margin-top:18px">Alteraciones importantes del pH afectan metabolismo, membranas, electrolitos, transmisión sináptica y contracción muscular.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hh" data-section>
+  <div class="sectionHead"><div><div class="kicker">La ecuación central</div><h2>Henderson–Hasselbalch</h2></div><p>El pH depende de una relación: bicarbonato en el numerador y CO₂ disuelto en el denominador.</p></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="formula">pH = 6,1 + log <span class="base">HCO₃⁻</span> / <span class="acid">(0,03 × pCO₂)</span></div>
+      <p>El bicarbonato representa el componente metabólico, regulado principalmente por el riñón. La pCO₂ representa el componente respiratorio, regulado por la ventilación.</p>
+      <div class="callout warn"><b>Regla mental:</b> HCO₃⁻ empuja el pH hacia arriba; CO₂ empuja el pH hacia abajo.</div>
+    </div>
+    <div class="card">
+      <h3>Simulador de la relación</h3>
+      <div class="sliderRow"><label>HCO₃⁻</label><input id="hco3" type="range" min="5" max="45" value="24" step="1"><span class="value"><span id="hco3v">24</span> mEq/L</span></div>
+      <div class="sliderRow"><label>pCO₂</label><input id="pco2" type="range" min="10" max="80" value="40" step="1"><span class="value"><span id="pco2v">40</span> mmHg</span></div>
+      <div class="resultBox">
+        <div class="phOrb"><strong id="calcPH">7,40</strong></div>
+        <div><b id="calcDx">Equilibrio normal</b><p id="calcExplain">Relación aproximada 20:1 entre bicarbonato y CO₂ disuelto.</p>
+          <div class="ratioTrack"><div class="ratioBase" id="ratioBase"></div><div class="ratioAcid" id="ratioAcid"></div></div>
+        </div>
+      </div>
+      <div class="controls"><button class="miniBtn" onclick="setHH(24,40)">Normal</button><button class="miniBtn acid" onclick="setHH(12,40)">↓ HCO₃⁻</button><button class="miniBtn acid" onclick="setHH(24,70)">↑ CO₂</button><button class="miniBtn base" onclick="setHH(36,40)">↑ HCO₃⁻</button><button class="miniBtn base" onclick="setHH(24,22)">↓ CO₂</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="buffers" data-section>
+  <div class="sectionHead"><div><div class="kicker">Defensa fisiológica</div><h2>Amortiguadores, pulmón y riñón</h2></div><p>El organismo no elimina todo el ácido de una sola manera: primero amortigua, después ventila y finalmente ajusta la excreción renal.</p></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="bufferStage">
+        <div class="organ">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#ff8e82" d="M59 20c-8-13-24-15-33-3-11 15-7 48 4 68 7 12 17 15 29 15V20z"/><path fill="#ff8e82" d="M62 20c8-13 24-15 33-3 11 15 7 48-4 68-7 12-17 15-29 15V20z"/><path stroke="#d85f65" stroke-width="7" stroke-linecap="round" d="M60 10v48"/></svg>
+          <strong>Pulmón</strong><small>Elimina o retiene CO₂ · respuesta rápida</small>
+        </div>
+        <div class="organ">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#8f72ff" d="M38 17c-18 3-26 19-24 42 2 25 17 44 37 38 11-3 17-14 17-29V34c0-13-12-19-30-17z"/><path fill="#8f72ff" d="M82 17c18 3 26 19 24 42-2 25-17 44-37 38-11-3-17-14-17-29V34c0-13 12-19 30-17z"/></svg>
+          <strong>Riñón</strong><small>Excreta H⁺/NH₄⁺ y maneja HCO₃⁻ · respuesta lenta</small>
+        </div>
+        <div class="reaction"><span class="acid">CO₂ + H₂O</span> ⇌ <span class="base">HCO₃⁻ + H⁺</span></div>
+        <div class="particles" id="particles"></div>
+      </div>
+      <div class="controls"><button class="miniBtn acid" onclick="bufferEvent('acid')">Agregar H⁺</button><button class="miniBtn base" onclick="bufferEvent('base')">Agregar base</button><button class="miniBtn" onclick="bufferEvent('reset')">Restablecer</button></div>
+      <p id="bufferMsg">El sistema bicarbonato es abierto: el CO₂ puede salir por los pulmones, lo que aumenta mucho su capacidad amortiguadora.</p>
+    </div>
+    <div class="card">
+      <h3>Tres líneas de defensa</h3>
+      <div class="timeline">
+        <div class="timeStep"><b>1. Buffers</b><small>Segundos. Bicarbonato, hemoglobina, proteínas y fosfatos captan o liberan H⁺.</small></div>
+        <div class="timeStep"><b>2. Pulmón</b><small>Minutos. Hiperventilar baja CO₂; hipoventilar lo aumenta.</small></div>
+        <div class="timeStep"><b>3. Riñón</b><small>Horas a días. Reabsorbe/genera HCO₃⁻ y excreta H⁺, especialmente como NH₄⁺.</small></div>
+      </div>
+      <h3 style="margin-top:23px">Buffers no bicarbonato</h3>
+      <p><b>Hemoglobina:</b> capta H⁺ en tejidos. Al oxigenarse en el pulmón libera H⁺, que se combina con HCO₃⁻ para formar CO₂ y ser espirado.</p>
+      <p><b>Proteínas y fosfatos:</b> sus grupos ionizables aceptan o ceden H⁺. El fosfato es especialmente útil en el medio intracelular y en la orina.</p>
+      <div class="callout"><b>NH₄⁺:</b> la excreción renal de amonio permite eliminar ácido y conservar/generar bicarbonato. Se vuelve importante en compensaciones sostenidas.</div>
+    </div>
+  </div>
+</section>
+
+<section id="trastornos" data-section>
+  <div class="sectionHead"><div><div class="kicker">Mapa de examen</div><h2>Los cuatro trastornos primarios</h2></div><p>Primero identificá si el pH está bajo o alto. Después mirá qué variable se mueve en la dirección que explica ese pH.</p></div>
+  <div class="matrix">
+    <div class="disorder" style="--accent:var(--acid)"><h3>Acidosis metabólica</h3><div class="arrowLine"><span class="arrow">↓</span><b>HCO₃⁻ primario</b></div><div class="arrowLine"><span class="arrow">↓</span><span>pH</span></div><div class="arrowLine"><span class="arrow">↓</span><span>pCO₂ compensatoria por hiperventilación</span></div><div class="badges"><span class="badge">Diarrea</span><span class="badge">Cetoacidosis</span><span class="badge">Ácido láctico</span><span class="badge">Falla renal</span></div></div>
+    <div class="disorder" style="--accent:#ff9970"><h3>Acidosis respiratoria</h3><div class="arrowLine"><span class="arrow">↑</span><b>pCO₂ primaria</b></div><div class="arrowLine"><span class="arrow">↓</span><span>pH</span></div><div class="arrowLine"><span class="arrow">↑</span><span>HCO₃⁻ compensatorio renal</span></div><div class="badges"><span class="badge">Hipoventilación</span><span class="badge">Retención de CO₂</span><span class="badge">Compensación lenta</span></div></div>
+    <div class="disorder" style="--accent:var(--base)"><h3>Alcalosis metabólica</h3><div class="arrowLine"><span class="arrow">↑</span><b>HCO₃⁻ primario</b></div><div class="arrowLine"><span class="arrow">↑</span><span>pH</span></div><div class="arrowLine"><span class="arrow">↑</span><span>pCO₂ compensatoria por hipoventilación</span></div><div class="badges"><span class="badge">Vómitos</span><span class="badge">Aporte de base</span><span class="badge">Hipopotasemia</span></div></div>
+    <div class="disorder" style="--accent:var(--cyan)"><h3>Alcalosis respiratoria</h3><div class="arrowLine"><span class="arrow">↓</span><b>pCO₂ primaria</b></div><div class="arrowLine"><span class="arrow">↑</span><span>pH</span></div><div class="arrowLine"><span class="arrow">↓</span><span>HCO₃⁻ compensatorio renal</span></div><div class="badges"><span class="badge">Hiperventilación</span><span class="badge">Ansiedad</span><span class="badge">Pérdida de CO₂</span></div></div>
+  </div>
+  <div class="callout warn" style="margin-top:18px"><b>Corrección conceptual importante:</b> perder HCO₃⁻, por ejemplo en diarrea, disminuye el pH y produce acidosis metabólica; no alcalosis.</div>
+</section>
+
+<section id="diagnostico" data-section>
+  <div class="sectionHead"><div><div class="kicker">Interpretación práctica</div><h2>Gasometría arterial</h2></div><p>Mide pH, pCO₂, pO₂, HCO₃⁻, saturación de O₂ y otros parámetros. La lectura básica puede seguir cuatro pasos.</p></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="steps">
+        <div class="step"><div><b>Clasificá el pH</b><span>&lt;7,35: acidemia. &gt;7,45: alcalemia.</span></div></div>
+        <div class="step"><div><b>Buscá la causa primaria</b><span>CO₂ se comporta como ácido; HCO₃⁻ como base.</span></div></div>
+        <div class="step"><div><b>Observá la compensación</b><span>La otra variable se mueve para acercar el pH a lo normal, pero no “sobrecompensa”.</span></div></div>
+        <div class="step"><div><b>En acidosis metabólica, calculá anión gap</b><span>Distingue pérdida de bicarbonato de acumulación de ácidos no medidos.</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Intérprete básico</h3>
+      <div class="inputs">
+        <div class="field"><label>pH</label><input id="gPH" type="number" step=".01" value="7.40"></div>
+        <div class="field"><label>pCO₂ · mmHg</label><input id="gCO2" type="number" step="1" value="40"></div>
+        <div class="field"><label>HCO₃⁻ · mEq/L</label><input id="gHCO3" type="number" step="1" value="24"></div>
+      </div>
+      <div class="controls"><button class="btn" onclick="interpretGas()">Interpretar</button><button class="miniBtn" onclick="loadGas(7.05,12,5)">Caso diabético</button><button class="miniBtn" onclick="loadGas(7.20,25,10)">Caso diarrea</button></div>
+      <div class="interpret" id="gasResult">
+        <h3>Resultado</h3>
+        <div class="interpGrid"><div class="interpItem"><small>Estado del pH</small><b id="rPH">Normal</b></div><div class="interpItem"><small>Trastorno probable</small><b id="rDx">Sin alteración primaria</b></div><div class="interpItem"><small>Compensación</small><b id="rComp">No necesaria</b></div></div>
+        <p id="rText">Los tres valores están en sus rangos habituales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="anion" data-section>
+  <div class="sectionHead"><div><div class="kicker">Acidosis metabólica</div><h2>Anión gap</h2></div><p>Estima aniones no medidos, como sulfatos, fosfatos, proteínas y ácidos orgánicos.</p></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="formula">AG = Na⁺ − (Cl⁻ + HCO₃⁻)</div>
+      <div class="inputs" style="margin-top:18px">
+        <div class="field"><label>Na⁺</label><input id="agNa" type="number" value="140"></div>
+        <div class="field"><label>Cl⁻</label><input id="agCl" type="number" value="104"></div>
+        <div class="field"><label>HCO₃⁻</label><input id="agHco3" type="number" value="24"></div>
+      </div>
+      <div class="controls"><button class="btn" onclick="calcAG()">Calcular</button></div>
+      <div class="resultBox"><div class="phOrb"><strong id="agVal">12</strong></div><div><b id="agClass">Normal</b><p id="agText">Rango de referencia aproximado sin potasio: 8–12 mEq/L.</p></div></div>
+    </div>
+    <div class="card">
+      <h3>Cómo usarlo</h3>
+      <p><b>AG normal o acidosis hiperclorémica:</b> suele indicar pérdida directa de HCO₃⁻, como en diarrea intensa. El cloruro aumenta para mantener electroneutralidad.</p>
+      <p><b>AG elevado:</b> indica acumulación de ácidos no medidos, como cetoácidos en cetoacidosis diabética o lactato en acidosis láctica.</p>
+      <div class="callout"><b>No se usa solo:</b> primero debe existir una acidosis metabólica; luego el AG ayuda a orientar su causa.</div>
+    </div>
+  </div>
+</section>
+
+<section id="casos" data-section>
+  <div class="sectionHead"><div><div class="kicker">Aplicación</div><h2>Casos del material</h2></div><p>Intentá resolver cada caso antes de mostrar la explicación.</p></div>
+  <div class="card">
+    <div class="caseTabs"><button class="caseTab active" onclick="showCase(0,this)">Caso 1 · Diabetes</button><button class="caseTab" onclick="showCase(1,this)">Caso 2 · Diarrea</button></div>
+    <div class="casePanel active">
+      <h3>Mujer de 21 años, diabética, con respiraciones profundas e irregulares</h3>
+      <div class="labRow"><div class="lab"><small>pH</small><strong>7,05</strong></div><div class="lab"><small>pCO₂</small><strong>12</strong></div><div class="lab"><small>HCO₃⁻</small><strong>5</strong></div><div class="lab"><small>pO₂</small><strong>108</strong></div></div>
+      <button class="btn secondary" onclick="toggleReveal(this)">Mostrar razonamiento</button>
+      <div class="reveal"><p><b>1.</b> pH muy bajo: acidemia. <b>2.</b> HCO₃⁻ muy bajo explica el pH: acidosis metabólica. <b>3.</b> pCO₂ también baja: hiperventilación compensatoria. <b>4.</b> En una paciente diabética, el cuadro es compatible con cetoacidosis diabética.</p></div>
+    </div>
+    <div class="casePanel">
+      <h3>Hombre de 55 años con diarrea intensa de dos días</h3>
+      <div class="labRow"><div class="lab"><small>pH</small><strong>7,20</strong></div><div class="lab"><small>pCO₂</small><strong>25</strong></div><div class="lab"><small>HCO₃⁻</small><strong>10</strong></div><div class="lab"><small>pO₂</small><strong>93</strong></div></div>
+      <button class="btn secondary" onclick="toggleReveal(this)">Mostrar razonamiento</button>
+      <div class="reveal"><p><b>1.</b> Hay acidemia. <b>2.</b> El HCO₃⁻ bajo es la alteración primaria: acidosis metabólica por pérdida intestinal de bicarbonato. <b>3.</b> La pCO₂ baja muestra compensación respiratoria. Este patrón suele presentar anión gap normal e hipercloremia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarjetas" data-section>
+  <div class="sectionHead"><div><div class="kicker">Memorización activa</div><h2>Tarjetas esenciales</h2></div><p>Hacé clic en la tarjeta para girarla. Usá las flechas para avanzar.</p></div>
+  <div class="flashDeck"><div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')"><div class="face front"><h3 id="flashQ"></h3></div><div class="face back"><p id="flashA"></p></div></div></div>
+  <div class="deckControls"><button class="miniBtn" onclick="moveCard(-1)">Anterior</button><button class="miniBtn" id="cardCount">1 / 12</button><button class="miniBtn" onclick="moveCard(1)">Siguiente</button></div>
+</section>
+
+<section id="quiz" data-section>
+  <div class="sectionHead"><div><div class="kicker">Autoevaluación</div><h2>Simulacro breve</h2></div><p>Diez preguntas centradas en las relaciones que suelen confundirse.</p></div>
+  <div id="quizBox"></div>
+  <div class="controls"><button class="btn" onclick="resetQuiz()">Reiniciar simulacro</button><div class="callout" id="quizScore" style="display:none"></div></div>
+</section>
+
+<section id="repaso" data-section>
+  <div class="sectionHead"><div><div class="kicker">Antes del examen</div><h2>Repaso en un minuto</h2></div><p>Lo mínimo que debería poder reconstruirse sin mirar apuntes.</p></div>
+  <div class="cheat">
+    <div class="card"><b>Valores</b><ul><li>pH 7,35–7,45</li><li>pCO₂ 35–45</li><li>HCO₃⁻ 22–26</li><li>AG 8–12</li></ul></div>
+    <div class="card"><b>Direcciones</b><ul><li>↑CO₂ → ↓pH</li><li>↓CO₂ → ↑pH</li><li>↑HCO₃⁻ → ↑pH</li><li>↓HCO₃⁻ → ↓pH</li></ul></div>
+    <div class="card"><b>Compensación</b><ul><li>Metabólico: compensa pulmón</li><li>Respiratorio: compensa riñón</li><li>Buffers: inmediatos</li><li>Riñón: horas–días</li></ul></div>
+    <div class="card"><b>Casos típicos</b><ul><li>Diarrea: acidosis metabólica</li><li>Vómito: alcalosis metabólica</li><li>Hipoventilación: acidosis respiratoria</li><li>Hiperventilación: alcalosis respiratoria</li></ul></div>
+  </div>
+  <div class="callout" style="margin-top:18px"><b>Frase guía:</b> CO₂ es el “ácido respiratorio”; HCO₃⁻ es la “base metabólica”. Encontrá cuál de los dos explica el movimiento del pH.</div>
+</section>
+
+<div class="footer">Libro interactivo resumido · funciona sin internet · sin videos ni recursos externos</div>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+function updatePHSlider(){
+  const ph=+$('[id=phSlider]').value, h=Math.pow(10,9-ph);
+  $('#phSliderVal').textContent=ph.toFixed(2).replace('.',',');
+  $('#hVal').textContent=Math.round(h);
+  let c='Rango fisiológico',d='El H⁺ está cerca del valor normal.',color='var(--cyan)';
+  if(ph<7.35){c='Acidemia';d='Aumentó la concentración de H⁺.';color='var(--acid)'}
+  else if(ph>7.45){c='Alcalemia';d='Disminuyó la concentración de H⁺.';color='var(--base)'}
+  $('#phClass').textContent=c; $('#phDesc').textContent=d; $('.phOrb').style.setProperty('--orb',color);
+}
+$('#phSlider').addEventListener('input',updatePHSlider);
+
+function updateHH(){
+ const b=+$('#hco3').value, co=+$('#pco2').value, dissolved=.03*co;
+ const ph=6.1+Math.log10(b/dissolved);
+ $('#hco3v').textContent=b; $('#pco2v').textContent=co; $('#calcPH').textContent=ph.toFixed(2).replace('.',',');
+ let dx='Equilibrio cercano a lo normal', ex='La relación mantiene el pH dentro del rango fisiológico.';
+ if(ph<7.35){dx='Tendencia acidémica';ex=b<22?'Predomina la disminución de bicarbonato.':'Predomina el exceso de CO₂.'}
+ else if(ph>7.45){dx='Tendencia alcalémica';ex=b>26?'Predomina el exceso de bicarbonato.':'Predomina la disminución de CO₂.'}
+ $('#calcDx').textContent=dx; $('#calcExplain').textContent=ex;
+ const total=b+dissolved*20, pct=clamp(b/total*100,5,95);
+ $('#ratioBase').style.width=pct+'%'; $('#ratioAcid').style.width=(100-pct)+'%';
+}
+['hco3','pco2'].forEach(id=>$('#'+id).addEventListener('input',updateHH));
+function setHH(b,c){$('#hco3').value=b;$('#pco2').value=c;updateHH()}
+
+function drawParticles(mode='reset'){
+ const box=$('#particles'); box.innerHTML='';
+ const items= mode==='acid'
+  ? [['H⁺','acid'],['H⁺','acid'],['HCO₃⁻','base'],['CO₂','acid'],['CO₂','acid']]
+  : mode==='base'
+  ? [['OH⁻','base'],['H⁺','acid'],['HCO₃⁻','base'],['HCO₃⁻','base'],['CO₂','acid']]
+  : [['CO₂','acid'],['H₂O','water'],['HCO₃⁻','base'],['H⁺','acid']];
+ items.forEach((it,i)=>{
+   const p=document.createElement('span');p.className='particle';p.textContent=it[0];
+   p.style.left=(7+i*(86/items.length))+'%';
+   p.style.background=it[1]==='acid'?'var(--acid)':it[1]==='base'?'var(--base)':'var(--blue)';
+   p.style.color='#06111c';box.appendChild(p);
+   if(mode!=='reset') setTimeout(()=>p.style.transform=`translateX(${mode==='acid'?(i%2?45:-25):(i%2?-35:35)}px) scale(${.8+Math.random()*.35})`,80+i*70);
+ });
+}
+function bufferEvent(mode){
+ drawParticles(mode);
+ const msg=$('#bufferMsg');
+ if(mode==='acid') msg.innerHTML='<b>Entra H⁺:</b> el bicarbonato lo capta y se forma CO₂. La ventilación aumenta para eliminar ese CO₂; si el estímulo persiste, el riñón excreta más H⁺/NH₄⁺ y conserva bicarbonato.';
+ else if(mode==='base') msg.innerHTML='<b>Aumenta la base:</b> se consumen H⁺ y CO₂. La ventilación puede disminuir para retener CO₂, mientras el riñón aumenta la excreción de bicarbonato.';
+ else msg.textContent='El sistema bicarbonato es abierto: el CO₂ puede salir por los pulmones, lo que aumenta mucho su capacidad amortiguadora.';
+}
+
+function interpretGas(){
+ const ph=+$('#gPH').value, co=+$('#gCO2').value, b=+$('#gHCO3').value;
+ let state=ph<7.35?'Acidemia':ph>7.45?'Alcalemia':'pH normal';
+ let dx='Sin alteración primaria evidente', comp='No definida', text='Revisá el contexto clínico y los rangos.';
+ if(ph<7.35){
+   if(b<22 && co<=45){dx='Acidosis metabólica';comp=co<35?'Compensación respiratoria presente':'Compensación respiratoria ausente o insuficiente';text='El bicarbonato bajo explica el pH bajo. La caída de CO₂ indica hiperventilación compensatoria.'}
+   else if(co>45){dx='Acidosis respiratoria';comp=b>26?'Compensación renal presente':'Aguda o sin compensación renal marcada';text='La retención de CO₂ explica el pH bajo. El riñón eleva HCO₃⁻ si el trastorno persiste.'}
+   else {dx='Posible trastorno mixto';comp='Requiere análisis adicional';text='Ninguna variable aislada explica bien la acidemia.'}
+ }else if(ph>7.45){
+   if(b>26 && co>=35){dx='Alcalosis metabólica';comp=co>45?'Compensación respiratoria presente':'Compensación limitada o inicial';text='El bicarbonato alto explica el pH alto. La retención de CO₂ compensa parcialmente.'}
+   else if(co<35){dx='Alcalosis respiratoria';comp=b<22?'Compensación renal presente':'Aguda o sin compensación renal marcada';text='La pérdida de CO₂ explica el pH alto. El riñón reduce HCO₃⁻ si persiste.'}
+   else {dx='Posible trastorno mixto';comp='Requiere análisis adicional';text='Ninguna variable aislada explica bien la alcalemia.'}
+ }else{
+   const abnormalCO=co<35||co>45, abnormalB=b<22||b>26;
+   if(abnormalCO&&abnormalB){dx='Posible trastorno compensado o mixto';comp='El pH volvió al rango normal';text='Un pH normal no excluye un trastorno: CO₂ y HCO₃⁻ anormales pueden compensarse entre sí.'}
+   else {comp='No necesaria';text='Los valores están cerca de los rangos habituales.'}
+ }
+ $('#rPH').textContent=state;$('#rDx').textContent=dx;$('#rComp').textContent=comp;$('#rText').textContent=text;
+}
+function loadGas(ph,c,b){$('#gPH').value=ph;$('#gCO2').value=c;$('#gHCO3').value=b;interpretGas()}
+
+function calcAG(){
+ const ag=+$('#agNa').value-(+$('#agCl').value + +$('#agHco3').value);
+ $('#agVal').textContent=ag.toFixed(1).replace('.0','');
+ let c='Normal',t='Rango de referencia aproximado sin potasio: 8–12 mEq/L.';
+ if(ag>12){c='Elevado';t='Sugiere acumulación de aniones no medidos, por ejemplo cetoácidos o lactato.'}
+ else if(ag<8){c='Bajo';t='Puede relacionarse con menor albúmina u otras causas; debe interpretarse con el contexto.'}
+ $('#agClass').textContent=c;$('#agText').textContent=t;
+}
+
+function showCase(i,btn){
+ $$('.caseTab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ $$('.casePanel').forEach((x,j)=>x.classList.toggle('active',j===i));
+}
+function toggleReveal(btn){const r=btn.nextElementSibling;r.classList.toggle('show');btn.textContent=r.classList.contains('show')?'Ocultar razonamiento':'Mostrar razonamiento'}
+
+const cards=[
+ ['¿Qué variable respiratoria actúa como ácido?','La pCO₂. Si aumenta, el pH tiende a bajar; si disminuye, el pH tiende a subir.'],
+ ['¿Qué variable metabólica actúa como base?','El HCO₃⁻. Si aumenta, el pH tiende a subir; si disminuye, el pH tiende a bajar.'],
+ ['¿Cuál es el pH arterial normal?','Aproximadamente 7,35–7,45.'],
+ ['¿Qué compensa una acidosis metabólica?','El pulmón: hiperventila y disminuye la pCO₂.'],
+ ['¿Qué compensa una acidosis respiratoria sostenida?','El riñón: conserva/genera HCO₃⁻ y excreta H⁺ como ácido titulable y NH₄⁺.'],
+ ['¿Qué trastorno produce típicamente la diarrea?','Acidosis metabólica por pérdida de bicarbonato.'],
+ ['¿Qué trastorno produce típicamente el vómito?','Alcalosis metabólica por pérdida de H⁺ gástrico.'],
+ ['¿Qué causa la hiperventilación?','Disminuye pCO₂ y puede producir alcalosis respiratoria.'],
+ ['¿Qué causa la hipoventilación?','Retiene CO₂ y puede producir acidosis respiratoria.'],
+ ['¿Para qué sirve el anión gap?','Para orientar la causa de una acidosis metabólica y detectar aniones no medidos.'],
+ ['¿Cuáles son los principales buffers no bicarbonato?','Hemoglobina, proteínas plasmáticas y fosfatos.'],
+ ['¿Qué defensa tarda más?','La renal: su efecto completo requiere horas a días.']
+];
+let cardIndex=0;
+function renderCard(){
+ const f=$('#flashcard');f.classList.remove('flipped');
+ $('#flashQ').textContent=cards[cardIndex][0];$('#flashA').textContent=cards[cardIndex][1];$('#cardCount').textContent=(cardIndex+1)+' / '+cards.length;
+}
+function moveCard(d){cardIndex=(cardIndex+d+cards.length)%cards.length;renderCard()}
+
+const quiz=[
+ {q:'Una pCO₂ de 60 mmHg, por sí sola, empuja el pH hacia:',o:['Alcalosis','Acidosis','Sin cambio'],a:1,e:'El CO₂ forma ácido carbónico; al aumentar, incrementa H⁺ y baja el pH.'},
+ {q:'El trastorno primario de pH 7,20, HCO₃⁻ 10 y pCO₂ 25 es:',o:['Acidosis metabólica compensada','Acidosis respiratoria','Alcalosis respiratoria'],a:0,e:'El bicarbonato bajo explica la acidemia y el CO₂ bajo es compensación respiratoria.'},
+ {q:'La compensación principal de una alcalosis respiratoria sostenida es:',o:['Retener más CO₂','Eliminar HCO₃⁻ por riñón','Producir lactato'],a:1,e:'El riñón reduce bicarbonato para acercar el pH hacia lo normal.'},
+ {q:'La diarrea intensa suele causar:',o:['Alcalosis metabólica','Acidosis metabólica','Acidosis respiratoria'],a:1,e:'Se pierde bicarbonato intestinal.'},
+ {q:'La primera defensa contra un cambio brusco de H⁺ es:',o:['El riñón','Los buffers químicos','El hígado'],a:1,e:'Los sistemas amortiguadores actúan en segundos.'},
+ {q:'En Henderson–Hasselbalch, aumentar HCO₃⁻ con pCO₂ constante:',o:['Eleva pH','Baja pH','No cambia pH'],a:0,e:'Aumenta el numerador de la relación base/ácido.'},
+ {q:'Un anión gap elevado en acidosis metabólica sugiere:',o:['Pérdida pura de HCO₃⁻','Acumulación de ácidos no medidos','Hiperventilación aislada'],a:1,e:'Cetoácidos, lactato y otros aniones elevan el gap.'},
+ {q:'La hemoglobina desoxigenada:',o:['Puede captar más H⁺','No amortigua H⁺','Solo transporta O₂'],a:0,e:'Es un buffer importante dentro del eritrocito.'},
+ {q:'La hiperventilación por ansiedad puede causar:',o:['Acidosis respiratoria','Alcalosis respiratoria','Acidosis metabólica'],a:1,e:'Se elimina demasiado CO₂.'},
+ {q:'En una acidosis respiratoria crónica se espera:',o:['HCO₃⁻ bajo','HCO₃⁻ alto','HCO₃⁻ siempre normal'],a:1,e:'El riñón retiene/genera bicarbonato para compensar la retención de CO₂.'}
+];
+let answered=0,correct=0;
+function buildQuiz(){
+ const box=$('#quizBox');box.innerHTML='';answered=0;correct=0;$('#quizScore').style.display='none';
+ quiz.forEach((x,i)=>{
+  const q=document.createElement('div');q.className='quizQ';q.innerHTML=`<h3>${i+1}. ${x.q}</h3><div class="options">${x.o.map((z,j)=>`<button class="option" data-i="${i}" data-j="${j}">${z}</button>`).join('')}</div><div class="explain">${x.e}</div>`;
+  box.appendChild(q);
+ });
+ $$('.option').forEach(b=>b.addEventListener('click',answerQuiz));
+}
+function answerQuiz(ev){
+ const b=ev.currentTarget,q=b.closest('.quizQ');if(q.dataset.done)return;
+ q.dataset.done='1';const i=+b.dataset.i,j=+b.dataset.j;
+ q.querySelectorAll('.option').forEach((x,k)=>{if(k===quiz[i].a)x.classList.add('correct');else if(k===j)x.classList.add('wrong');x.disabled=true});
+ q.querySelector('.explain').classList.add('show');answered++;if(j===quiz[i].a)correct++;
+ if(answered===quiz.length){$('#quizScore').style.display='block';$('#quizScore').innerHTML=`<b>Resultado: ${correct}/${quiz.length}</b> · ${correct>=8?'Buen dominio.':'Conviene repasar la matriz de trastornos y la relación CO₂/HCO₃⁻.'}`}
+}
+function resetQuiz(){buildQuiz();location.href='#quiz'}
+
+const sections=$$('[data-section]');
+function updateProgress(){
+ const y=scrollY+innerHeight*.45;let done=0;
+ sections.forEach(s=>{if(y>s.offsetTop)done++});
+ const pct=Math.round(done/sections.length*100);$('#progressBar').style.width=pct+'%';$('#progressText').textContent=pct+'%';
+ const current=[...sections].reverse().find(s=>y>s.offsetTop);
+ $$('#nav a').forEach(a=>a.classList.toggle('active',current&&a.getAttribute('href')==='#'+current.id));
+ localStorage.setItem('acidBaseProgress',pct);
+}
+addEventListener('scroll',updateProgress,{passive:true});
+$('#menuBtn').onclick=()=>document.body.classList.add('menuOpen');
+$('#overlay').onclick=()=>document.body.classList.remove('menuOpen');
+$$('nav a').forEach(a=>a.onclick=()=>document.body.classList.remove('menuOpen'));
+
+drawParticles();updatePHSlider();updateHH();interpretGas();calcAG();renderCard();buildQuiz();updateProgress();
+</script>
+</body>
+</html>
